@@ -1,6 +1,7 @@
 # Projeto Trello em Laravel e React
 
 ## Comandos 
+### Container
 - Subir Laravel
 ```bash
 ./vendor/bin/sail up -d
@@ -13,6 +14,8 @@
 ```bash
 ./vendor/bin/sail npm run dev
 ```
+
+### Banco
 - Verificar estado das migrations
 ```bash
 ./vendor/bin/sail artisan migrate:status
@@ -30,45 +33,26 @@
 ./vendor/bin/sail artisan migrate:fresh
 ```
 
-## Esquema do banco
+### Criar arquivos
+- Criar controller
+```bash
+./vendor/bin/sail artisan make:controller Api/BoardController --api
 ```
-Table role {
-  id bigint [pk, increment]
-  name varchar(50) [not null]
-}
+- Criar request
+```bash
+./vendor/bin/sail artisan make:request StoreBoardRequest
+```
+- Criar resource
+```bash
+./vendor/bin/sail artisan make:resource BoardResource
+```
+- Criar resource
+```bash
+./vendor/bin/sail artisan make:class Services/BoardService
+```
 
-Table user {
-  id bigint [pk, increment]
-  name varchar(100) [not null]
-  email varchar(100) [not null]
-  password varchar(100) [not null]
-  status bool [not null, default: "0"]
-  role bigint [ref: > role.id, not null]
-}
-
-Table space {
-  id bigint [pk, increment]
-  name varchar(100) [not null]
-  status bool [not null, default: "0"]
-  color char(7) [default: "#f5f5f5"]
-  user bigint [ref: > user.id, not null]
-}
-
-Table column {
-  id bigint [pk, increment]
-  name varchar(100) [not null]
-  status bool [not null, default: "0"]
-  color char(7) [default: "#f5f5f5"]
-  description varchar(250)
-  space bigint [ref: > space.id, not null]
-}
-
-Table task {
-  id bigint [pk, increment]
-  name varchar(100) [not null]
-  status bool [not null, default: "0"]
-  color char(7) [default: "#f5f5f5"]
-  description varchar(250)
-  column bigint [ref: > column.id, not null]
-}
+### Utilitários
+- Lista rotas
+```bash
+./vendor/bin/sail artisan route:list --path=api
 ```
