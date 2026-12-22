@@ -11,8 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('roles', function (Blueprint $table) {
+        Schema::create('spaces', function (Blueprint $table) {
             $table->id();
+            $table->string('name', 100);
+            $table->boolean('status')->default(0);
+            $table->char('color', 7)->default("#f5f5f5");
+            $table->foreignId('user_id')
+                ->constrained('users');
             $table->timestamps();
         });
     }
@@ -22,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('roles');
+        Schema::dropIfExists('spaces');
     }
 };
